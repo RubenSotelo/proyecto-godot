@@ -1,0 +1,1909 @@
+IconItem.tscn:
+
+[gd_scene load_steps=2 format=3 uid="uid://cnhnlwhgwb7ov"]
+
+[ext_resource type="Script" uid="uid://bm5mmk8k1kdqs" path="res://Scripts/Planificacion/IconItem.gd" id="1_650u6"]
+
+[node name="IconItem" type="Button"]
+custom_minimum_size = Vector2(0, 64)
+script = ExtResource("1_650u6")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/separation = -10
+
+[node name="Icon" type="TextureRect" parent="VBoxContainer"]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_trim_flags = 0
+
+[node name="Sub" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+
+PlanningScene.tscn:
+[gd_scene load_steps=35 format=3 uid="uid://bb73ddgophvo1"]
+
+[ext_resource type="Script" uid="uid://yw23qfm2p6fp" path="res://Scripts/Planificacion/PlanningController.gd" id="1_88q4b"]
+[ext_resource type="Texture2D" uid="uid://vem7jt5l071r" path="res://Asses/Imagenes/FondoPlan.jpg" id="2_eg85a"]
+[ext_resource type="Script" uid="uid://jmdughjnw2vl" path="res://Scripts/Planificacion/MapInteractable.gd" id="3_ye3wh"]
+[ext_resource type="Texture2D" uid="uid://b2js8phcjrl2w" path="res://Asses/Imagenes/Objetos_resize_FIT_CENTER_1024x559.png" id="4_38bnr"]
+[ext_resource type="Script" uid="uid://c7dlq5qmeibok" path="res://Scripts/Planificacion/CharactersPanel.gd" id="5_eg85a"]
+[ext_resource type="Script" uid="uid://crxqxlo7c1uog" path="res://Scripts/Planificacion/ContextMenu.gd" id="5_sddiq"]
+[ext_resource type="Script" uid="uid://dgyqs4fa6me83" path="res://Scripts/Planificacion/SidePanelController.gd" id="5_wb0nn"]
+[ext_resource type="PackedScene" uid="uid://cnhnlwhgwb7ov" path="res://Escenas/IconItem.tscn" id="6_ye3wh"]
+[ext_resource type="Script" uid="uid://csqwpioqcnql0" path="res://Scripts/Planificacion/ToolsPanel.gd" id="7_38bnr"]
+[ext_resource type="Script" uid="uid://br8oj7c07bx8c" path="res://Scripts/Planificacion/WeaponsPanel.gd" id="8_sddiq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4235d"]
+size = Vector2(154, 15)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n866l"]
+size = Vector2(17.5, 77)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p5sfp"]
+size = Vector2(17, 68)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_crhnj"]
+size = Vector2(203, 220.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cc14s"]
+size = Vector2(24, 57)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1jrth"]
+size = Vector2(18, 57.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wb0nn"]
+size = Vector2(20, 19.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_obb2g"]
+size = Vector2(315.5, 104)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3x7ou"]
+size = Vector2(150, 66.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ovnpu"]
+size = Vector2(32, 135)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ec6q1"]
+size = Vector2(108.5, 37)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_saur1"]
+size = Vector2(38.5, 152)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_46ldl"]
+size = Vector2(38.875, 94.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ubj1w"]
+size = Vector2(100, 94)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rddam"]
+size = Vector2(161, 60)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wb0nn"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rddam"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_p5sfp"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_46ldl"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cc14s"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_e6yx0"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_iygli"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1jrth"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_f2wsq"]
+
+[node name="PlanningScene" type="Node2D"]
+script = ExtResource("1_88q4b")
+
+[node name="MapRoot" type="Node2D" parent="."]
+
+[node name="Blueprint" type="Sprite2D" parent="MapRoot"]
+texture = ExtResource("2_eg85a")
+
+[node name="Interactables" type="Node2D" parent="MapRoot"]
+
+[node name="PuertaEntrada" type="Area2D" parent="MapRoot/Interactables"]
+position = Vector2(-257, 272)
+script = ExtResource("3_ye3wh")
+id = "puerta_entrada"
+target_zone_unlock = "Lobby"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MapRoot/Interactables/PuertaEntrada"]
+shape = SubResource("RectangleShape2D_4235d")
+debug_color = Color(0, 0.6, 0, 0.41960785)
+
+[node name="Target" type="Marker2D" parent="MapRoot/Interactables/PuertaEntrada"]
+
+[node name="PuertaPasillo1" type="Area2D" parent="MapRoot/Interactables"]
+position = Vector2(-60, 92)
+script = ExtResource("3_ye3wh")
+id = "puerta_pasillo_1"
+zona = "Lobby"
+target_zone_unlock = "Pasillo"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MapRoot/Interactables/PuertaPasillo1"]
+shape = SubResource("RectangleShape2D_n866l")
+debug_color = Color(0, 0.6, 0, 0.41960785)
+
+[node name="Target" type="Marker2D" parent="MapRoot/Interactables/PuertaPasillo1"]
+
+[node name="PuertaPasillo2" type="Area2D" parent="MapRoot/Interactables"]
+position = Vector2(-61, -75)
+script = ExtResource("3_ye3wh")
+id = "puerta_pasillo_2"
+zona = "Lobby"
+target_zone_unlock = "Pasillo"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MapRoot/Interactables/PuertaPasillo2"]
+shape = SubResource("RectangleShape2D_p5sfp")
+
+[node name="Target" type="Marker2D" parent="MapRoot/Interactables/PuertaPasillo2"]
+
+[node name="PuertaCaja" type="Area2D" parent="MapRoot/Interactables"]
+position = Vector2(371, -132)
+script = ExtResource("3_ye3wh")
+id = "puerta_caja"
+zona = "Pasillo"
+target_zone_unlock = "Caja"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MapRoot/Interactables/PuertaCaja"]
+shape = SubResource("RectangleShape2D_crhnj")
+disabled = true
+debug_color = Color(0.972549, 0, 0.43137255, 0.41960785)
+
+[node name="Target" type="Marker2D" parent="MapRoot/Interactables/PuertaCaja"]
+
+[node name="PuertaOficina" type="Area2D" parent="MapRoot/Interactables"]
+position = Vector2(64, 103)
+script = ExtResource("3_ye3wh")
+id = "puerta_oficina"
+zona = "Pasillo"
+target_zone_unlock = "Oficina"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MapRoot/Interactables/PuertaOficina"]
+shape = SubResource("RectangleShape2D_cc14s")
+
+[node name="Target" type="Marker2D" parent="MapRoot/Interactables/PuertaOficina"]
+
+[node name="PuertaDescanso" type="Area2D" parent="MapRoot/Interactables"]
+position = Vector2(360, 100)
+script = ExtResource("3_ye3wh")
+id = "puerta_descanso"
+zona = "Oficina"
+target_zone_unlock = "Descanso"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MapRoot/Interactables/PuertaDescanso"]
+shape = SubResource("RectangleShape2D_1jrth")
+
+[node name="Target" type="Marker2D" parent="MapRoot/Interactables/PuertaDescanso"]
+
+[node name="CamaraLobby1" type="Area2D" parent="MapRoot/Interactables"]
+position = Vector2(-79, -257)
+script = ExtResource("3_ye3wh")
+id = "camara_lobby_1"
+tipo = "CAMERA"
+zona = "Lobby"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MapRoot/Interactables/CamaraLobby1"]
+shape = SubResource("RectangleShape2D_wb0nn")
+
+[node name="Target" type="Marker2D" parent="MapRoot/Interactables/CamaraLobby1"]
+
+[node name="ObjetoLobby1" type="Area2D" parent="MapRoot/Interactables"]
+position = Vector2(-251, -128)
+script = ExtResource("3_ye3wh")
+id = "objeto_lobby_1"
+tipo = "HOSTAGE"
+zona = "Lobby"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MapRoot/Interactables/ObjetoLobby1"]
+shape = SubResource("RectangleShape2D_obb2g")
+debug_color = Color(0.972549, 0, 0.43137255, 0.41960785)
+
+[node name="Target" type="Marker2D" parent="MapRoot/Interactables/ObjetoLobby1"]
+
+[node name="ObjetoLobby2" type="Area2D" parent="MapRoot/Interactables"]
+position = Vector2(-282, 62)
+script = ExtResource("3_ye3wh")
+id = "objeto_lobby_2"
+tipo = "HOSTAGE"
+zona = "Lobby"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MapRoot/Interactables/ObjetoLobby2"]
+shape = SubResource("RectangleShape2D_3x7ou")
+debug_color = Color(0.97435087, 0, 0.4308481, 0.41960785)
+
+[node name="Target" type="Marker2D" parent="MapRoot/Interactables/ObjetoLobby2"]
+
+[node name="ObjetoLobby3" type="Area2D" parent="MapRoot/Interactables"]
+position = Vector2(-85, 28)
+script = ExtResource("3_ye3wh")
+id = "objeto_lobby_3"
+tipo = "HOSTAGE"
+zona = "Lobby"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MapRoot/Interactables/ObjetoLobby3"]
+shape = SubResource("RectangleShape2D_ovnpu")
+debug_color = Color(0.972549, 0, 0.43137255, 0.41960785)
+
+[node name="Target" type="Marker2D" parent="MapRoot/Interactables/ObjetoLobby3"]
+
+[node name="ObjetoLobby4" type="Area2D" parent="MapRoot/Interactables"]
+position = Vector2(-123, 243)
+script = ExtResource("3_ye3wh")
+id = "objeto_lobby_4"
+tipo = "HOSTAGE"
+zona = "Lobby"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MapRoot/Interactables/ObjetoLobby4"]
+shape = SubResource("RectangleShape2D_ec6q1")
+debug_color = Color(0.972549, 0, 0.43137255, 0.41960785)
+
+[node name="Target" type="Marker2D" parent="MapRoot/Interactables/ObjetoLobby4"]
+
+[node name="ObjetoLobby5" type="Area2D" parent="MapRoot/Interactables"]
+position = Vector2(-479, -16)
+script = ExtResource("3_ye3wh")
+id = "objeto_lobby_5"
+tipo = "HOSTAGE"
+zona = "Lobby"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MapRoot/Interactables/ObjetoLobby5"]
+shape = SubResource("RectangleShape2D_saur1")
+debug_color = Color(0.972549, 0, 0.43137255, 0.41960785)
+
+[node name="Target" type="Marker2D" parent="MapRoot/Interactables/ObjetoLobby5"]
+
+[node name="ObjetoLobby6" type="Area2D" parent="MapRoot/Interactables"]
+position = Vector2(-479, -157)
+script = ExtResource("3_ye3wh")
+id = "objeto_lobby_6"
+tipo = "HOSTAGE"
+zona = "Lobby"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MapRoot/Interactables/ObjetoLobby6"]
+shape = SubResource("RectangleShape2D_46ldl")
+debug_color = Color(0.96120995, 1.0588765e-06, 0.514399, 0.41960785)
+
+[node name="Target" type="Marker2D" parent="MapRoot/Interactables/ObjetoLobby6"]
+
+[node name="ObjetoPasillo1" type="Area2D" parent="MapRoot/Interactables"]
+position = Vector2(0, 213)
+script = ExtResource("3_ye3wh")
+id = "objeto_pasillo_1"
+tipo = "HOSTAGE"
+zona = "Pasillo"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MapRoot/Interactables/ObjetoPasillo1"]
+shape = SubResource("RectangleShape2D_ubj1w")
+
+[node name="Target" type="Marker2D" parent="MapRoot/Interactables/ObjetoPasillo1"]
+
+[node name="ObjetoOficina1" type="Area2D" parent="MapRoot/Interactables"]
+position = Vector2(230, 100)
+script = ExtResource("3_ye3wh")
+id = "objeto_oficina"
+tipo = "HOSTAGE"
+zona = "Oficina"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MapRoot/Interactables/ObjetoOficina1"]
+shape = SubResource("RectangleShape2D_rddam")
+debug_color = Color(0.972549, 0, 0.43137255, 0.41960785)
+
+[node name="Target" type="Marker2D" parent="MapRoot/Interactables/ObjetoOficina1"]
+
+[node name="Objetos" type="Sprite2D" parent="MapRoot"]
+position = Vector2(-0.50001884, 0.9999925)
+texture = ExtResource("4_38bnr")
+
+[node name="Camera2D" type="Camera2D" parent="MapRoot"]
+limit_left = 0
+limit_top = 0
+limit_right = 0
+limit_bottom = 0
+
+[node name="CrewLayer" type="Node2D" parent="MapRoot"]
+
+[node name="SpawnEntrance" type="Marker2D" parent="MapRoot"]
+position = Vector2(-255, 240)
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="SidePanel" type="PanelContainer" parent="UI"]
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 115.0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_wb0nn")
+
+[node name="Root" type="VBoxContainer" parent="UI/SidePanel"]
+layout_mode = 2
+script = ExtResource("5_wb0nn")
+
+[node name="Buttons" type="VBoxContainer" parent="UI/SidePanel/Root"]
+layout_mode = 2
+
+[node name="BtnPersonaje" type="Button" parent="UI/SidePanel/Root/Buttons"]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_rddam")
+text = "Personajes"
+
+[node name="BtnHerramienta" type="Button" parent="UI/SidePanel/Root/Buttons"]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_p5sfp")
+text = "Herramientas"
+
+[node name="BtnArma" type="Button" parent="UI/SidePanel/Root/Buttons"]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_46ldl")
+text = "Armas"
+
+[node name="BtnInicio" type="Button" parent="UI/SidePanel/Root/Buttons"]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_cc14s")
+text = "Atracar"
+
+[node name="Content" type="PanelContainer" parent="UI/SidePanel/Root"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxEmpty_e6yx0")
+
+[node name="TabContainer" type="TabContainer" parent="UI/SidePanel/Root/Content"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_iygli")
+current_tab = 0
+tabs_visible = false
+
+[node name="CharactersPanel" type="Control" parent="UI/SidePanel/Root/Content/TabContainer"]
+layout_mode = 2
+script = ExtResource("5_eg85a")
+item_scene = ExtResource("6_ye3wh")
+metadata/_tab_index = 0
+
+[node name="ScrollContainer" type="ScrollContainer" parent="UI/SidePanel/Root/Content/TabContainer/CharactersPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/focus = SubResource("StyleBoxEmpty_1jrth")
+
+[node name="List" type="VBoxContainer" parent="UI/SidePanel/Root/Content/TabContainer/CharactersPanel/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ToolsPanel" type="Control" parent="UI/SidePanel/Root/Content/TabContainer"]
+visible = false
+layout_mode = 2
+script = ExtResource("7_38bnr")
+item_scene = ExtResource("6_ye3wh")
+metadata/_tab_index = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="UI/SidePanel/Root/Content/TabContainer/ToolsPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="List" type="VBoxContainer" parent="UI/SidePanel/Root/Content/TabContainer/ToolsPanel/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="WeaponsPanel" type="Control" parent="UI/SidePanel/Root/Content/TabContainer"]
+visible = false
+layout_mode = 2
+script = ExtResource("8_sddiq")
+item_scene = ExtResource("6_ye3wh")
+metadata/_tab_index = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="UI/SidePanel/Root/Content/TabContainer/WeaponsPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="List" type="VBoxContainer" parent="UI/SidePanel/Root/Content/TabContainer/WeaponsPanel/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ContextMenu" type="PopupPanel" parent="UI"]
+oversampling_override = 1.0
+visible = true
+theme_override_styles/panel = SubResource("StyleBoxEmpty_f2wsq")
+script = ExtResource("5_sddiq")
+
+[node name="Margin" type="MarginContainer" parent="UI/ContextMenu"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="VBox" type="VBoxContainer" parent="UI/ContextMenu/Margin"]
+layout_mode = 2
+
+[node name="TimelineView" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+
+ActionResolver.gd:
+
+extends RefCounted
+class_name ActionResolver
+
+static func get_actions(character_id: String, it: MapInteractable) -> Array[Dictionary]:
+	if character_id == "":
+		return []
+	if not GD.is_zone_unlocked(it.zona):
+		return []
+	if not GD.character_db.has(character_id):
+		return []
+
+	var tool_tags: Array[String] = GD.get_character_tool_tags(character_id)
+	var st: Dictionary = GD.ensure_state(it.id, it.tipo)
+
+	var actions: Array[Dictionary] = []
+	actions.append({"id":"wait", "label":"Esperar (1s)", "duration":1.0})
+
+	match it.tipo:
+		"DOOR":
+			if bool(st.get("open", false)):
+				actions.append({"id":"door_close", "label":"Cerrar puerta (1s)", "duration":1.0})
+				return actions
+
+			actions.append({"id":"inspect_lock", "label":"Inspeccionar cerradura (2s)", "duration":2.0})
+
+			if "card" in tool_tags:
+				actions.append({"id":"open_card", "label":"Abrir con tarjeta (2s)", "duration":2.0})
+			if "drill" in tool_tags:
+				actions.append({"id":"open_drill", "label":"Taladrar (10s)", "duration":10.0})
+
+			actions.append({"id":"open_force", "label":"Forzar (20s)", "duration":20.0})
+
+		"CAMERA":
+			if not bool(st.get("active", true)):
+				actions.append({"id":"cam_enable", "label":"Reactivar (2s)", "duration":2.0})
+				return actions
+			if "jammer" in tool_tags:
+				actions.append({"id":"cam_disable", "label":"Inhibir cámara (5s)", "duration":5.0})
+			actions.append({"id":"cam_observe", "label":"Observar patrón (3s)", "duration":3.0})
+
+		"VAULT":
+			if bool(st.get("open", false)):
+				actions.append({"id":"loot_spawn", "label":"Tomar botín (10s)", "duration":10.0})
+				return actions
+			actions.append({"id":"inspect_lock", "label":"Inspeccionar cerradura (2s)", "duration":2.0})
+			if "drill" in tool_tags:
+				actions.append({"id":"vault_drill", "label":"Abrir caja fuerte (90s)", "duration":90.0})
+
+		"HOSTAGE":
+			var hs: String = str(st.get("state", "FREE"))
+			if hs == "FREE":
+				actions.append({"id":"hostage_control", "label":"Controlar (3s)", "duration":3.0})
+				actions.append({"id":"hostage_tie", "label":"Amarrar (4s)", "duration":4.0})
+			elif hs == "CONTROLLED":
+				actions.append({"id":"hostage_tie", "label":"Amarrar (4s)", "duration":4.0})
+				actions.append({"id":"hostage_move", "label":"Mover (2s)", "duration":2.0})
+
+		"LOOT":
+			if not bool(st.get("picked", false)):
+				actions.append({"id":"loot_pick", "label":"Recoger bolsa (1s)", "duration":1.0})
+			else:
+				actions.append({"id":"loot_drop", "label":"Soltar bolsa (1s)", "duration":1.0})
+
+		"EXIT":
+			actions.append({"id":"escape", "label":"Salir al carro (0s)", "duration":0.0})
+
+	return actions
+
+static func apply_action(character_id: String, it: MapInteractable, action_id: String) -> void:
+	var st: Dictionary = GD.ensure_state(it.id, it.tipo)
+
+	match action_id:
+		"door_close":
+			st["open"] = false
+			GD.world_state[it.id] = st
+			GD.emit_signal("world_changed")
+
+		"open_card", "open_drill", "open_force":
+			st["open"] = true
+			GD.world_state[it.id] = st
+			if it.target_zone_unlock != "":
+				GD.unlock_zone(it.target_zone_unlock)
+			GD.emit_signal("world_changed")
+
+		"cam_disable":
+			st["active"] = false
+			GD.world_state[it.id] = st
+			GD.emit_signal("world_changed")
+
+		"cam_enable":
+			st["active"] = true
+			GD.world_state[it.id] = st
+			GD.emit_signal("world_changed")
+
+		"escape":
+			GD.world_state["escaped_" + character_id] = true
+			GD.emit_signal("world_changed")
+
+
+
+CharactersPanel.gd:
+
+extends Control
+class_name CharactersPanel
+
+@export var item_scene: PackedScene
+@onready var list: VBoxContainer = $ScrollContainer/List
+
+func _ready() -> void:
+	refresh()
+	GD.world_changed.connect(refresh)
+	GD.selection_changed.connect(_update_selection_visual)
+	_update_selection_visual()
+
+func refresh() -> void:
+	for c in list.get_children():
+		c.queue_free()
+
+	var ids: Array = GD.character_db.keys()
+	ids.sort()
+
+	for cid in ids:
+		var cdata: CharacterData = GD.character_db[cid]
+		var item: IconItem = item_scene.instantiate()
+
+		item.set_data(cdata.id, cdata.nombre, cdata.icono_plan)
+		item.pressed.connect(func(): _on_character_pressed(cdata.id))
+
+		# ----- SUBTEXTO (equipo actual) -----
+		var loadout: Dictionary = GD.crew_loadout.get(cdata.id, {"weapon_id":"", "tool_id":""})
+		var wid: String = String(loadout.get("weapon_id", ""))
+		var tid: String = String(loadout.get("tool_id", ""))
+
+		var sub_text: String = "Sin equipo"
+		if wid != "" and GD.weapon_db.has(wid):
+			sub_text = "Arma: %s" % GD.weapon_db[wid].nombre
+		elif tid != "" and GD.tool_db.has(tid):
+			sub_text = "Herr: %s" % GD.tool_db[tid].nombre
+
+		# Solo si tu IconItem ya tiene set_sub()
+		if item.has_method("set_sub"):
+			item.set_sub(sub_text)
+		else:
+			item.tooltip_text = sub_text
+
+		list.add_child(item)
+
+	_update_selection_visual()
+
+func _on_character_pressed(cid: String) -> void:
+	# Si hay equip pendiente, lo asigna al personaje clickeado
+	if GD.pending_equip.has("type"):
+		var t: String = String(GD.pending_equip["type"])
+		var pid: String = String(GD.pending_equip["id"])
+
+		if t == "TOOL":
+			GD.equip_tool(cid, pid)
+		elif t == "WEAPON":
+			GD.equip_weapon(cid, pid)
+
+		GD.pending_equip = {}
+
+	# Selección activa para interactuar en el mapa
+	GD.set_selected_character(cid)
+
+func _update_selection_visual() -> void:
+	var selected: String = GD.selected_character_id
+
+	for child in list.get_children():
+		if child is IconItem:
+			var is_sel: bool = (child.item_id == selected)
+			child.modulate = Color(1, 1, 1, 1)
+			if is_sel:
+				child.modulate = Color(1, 1, 0.7, 1)
+
+
+
+ContextMenu.gd:
+
+extends PopupPanel
+class_name ContextMenu
+
+@onready var root: VBoxContainer = $Margin/VBox
+
+var _current_character_id: String = ""
+var _current_it: MapInteractable
+
+func show_for(character_id: String, it: MapInteractable) -> void:
+	_current_character_id = character_id
+	_current_it = it
+
+	for c in root.get_children():
+		c.queue_free()
+
+	if _current_character_id == "" or _current_it == null:
+		return
+
+	var actions: Array[Dictionary] = ActionResolver.get_actions(_current_character_id, _current_it)
+
+	var from_pos: Vector2 = GD.get_character_pos(_current_character_id)
+	var to_pos: Vector2 = _current_it.get_target_global_pos()
+	var speed: float = GD.get_character_speed(_current_character_id)
+
+	for a: Dictionary in actions:
+		var base_action_s: float = float(a.get("duration", 0.0))
+		var action_id: String = String(a.get("id", ""))
+
+		var travel_s: float = 0.0
+		if action_id != "wait":
+			travel_s = from_pos.distance_to(to_pos) / max(speed, 1.0)
+
+		var total: float = travel_s + base_action_s
+
+		var b := Button.new()
+		b.text = "%s  | Ir %.1fs  Total %.1fs" % [String(a.get("label","")), travel_s, total]
+		b.pressed.connect(func(): _on_action_pressed(action_id, travel_s, base_action_s))
+		root.add_child(b)
+
+	popup_centered()
+
+func _on_action_pressed(action_id: String, travel_s: float, action_s: float) -> void:
+	if _current_character_id == "" or _current_it == null:
+		hide()
+		return
+
+	ActionResolver.apply_action(_current_character_id, _current_it, action_id)
+
+	var from_pos: Vector2 = GD.get_character_pos(_current_character_id)
+	var to_pos: Vector2 = _current_it.get_target_global_pos()
+	GD.add_plan_action(_current_character_id, _current_it.id, action_id, travel_s, action_s, from_pos, to_pos)
+
+	if action_id != "wait":
+		GD.set_character_pos(_current_character_id, to_pos)
+
+	hide()
+
+
+
+GameData.gd:
+
+extends Node
+# Autoload recomendado: agregar este script como singleton con nombre "GD" en Project Settings > Autoload.
+
+signal selection_changed
+signal world_changed
+signal character_pos_changed(character_id: String, pos: Vector2)
+
+var selected_character_id: String = ""
+
+var unlocked_zones: Dictionary = {"Calle": true, "Lobby": true}
+var world_state: Dictionary = {}
+
+var character_db: Dictionary = {} # id -> CharacterData
+var weapon_db: Dictionary = {}    # id -> WeaponData
+var tool_db: Dictionary = {}      # id -> ToolData
+
+var crew_loadout: Dictionary = {} # id -> {weapon_id, tool_id}
+var pending_equip: Dictionary = {} # {"type":"WEAPON"/"TOOL", "id":"..."}
+
+var crew_plan_pos: Dictionary = {}      # id -> Vector2
+var plan_actions: Dictionary = {}       # id -> Array[Dictionary]
+
+func _ready() -> void:
+	_load_db_recursive("res://Scripts/Data/Characters", character_db)
+	_load_db_recursive("res://Scripts/Data/Weapons", weapon_db)
+	_load_db_recursive("res://Scripts/Data/Tools", tool_db)
+
+	for cid in character_db.keys():
+		crew_loadout[cid] = {"weapon_id":"", "tool_id":""}
+
+	print("Chars:", character_db.keys())
+	print("Weapons:", weapon_db.keys())
+	print("Tools:", tool_db.keys())
+
+func _load_db_recursive(dir_path: String, out_db: Dictionary) -> void:
+	var d := DirAccess.open(dir_path)
+	if d == null:
+		push_warning("No se pudo abrir: %s" % dir_path)
+		return
+
+	for f in d.get_files():
+		if not (f.ends_with(".tres") or f.ends_with(".res")):
+			continue
+		var res = ResourceLoader.load(dir_path + "/" + f)
+		if res == null:
+			continue
+		if res.has_method("get") and res.get("id") != null:
+			out_db[res.id] = res
+
+	for sub in d.get_directories():
+		if sub.begins_with("."):
+			continue
+		_load_db_recursive(dir_path + "/" + sub, out_db)
+
+func set_selected_character(id: String) -> void:
+	selected_character_id = id
+	emit_signal("selection_changed")
+
+func is_zone_unlocked(zona: String) -> bool:
+	return bool(unlocked_zones.get(zona, false))
+
+func unlock_zone(zona: String) -> void:
+	if zona == "":
+		return
+	if not unlocked_zones.get(zona, false):
+		unlocked_zones[zona] = true
+		emit_signal("world_changed")
+
+func ensure_state(id: String, tipo: String) -> Dictionary:
+	if not world_state.has(id):
+		var st: Dictionary = {}
+		match tipo:
+			"DOOR":
+				st = {"open": false, "lock_state": "UNKNOWN"}
+			"CAMERA":
+				st = {"active": true}
+			"VAULT":
+				st = {"open": false, "lock_state": "UNKNOWN"}
+			"HOSTAGE":
+				st = {"state": "FREE"}
+			"LOOT":
+				st = {"picked": false}
+			_:
+				st = {}
+		world_state[id] = st
+	return world_state[id]
+
+func equip_weapon(character_id: String, weapon_id: String) -> void:
+	crew_loadout[character_id]["weapon_id"] = weapon_id
+	crew_loadout[character_id]["tool_id"] = ""
+	emit_signal("world_changed")
+
+func equip_tool(character_id: String, tool_id: String) -> void:
+	crew_loadout[character_id]["tool_id"] = tool_id
+	crew_loadout[character_id]["weapon_id"] = ""
+	emit_signal("world_changed")
+
+func get_character_tool_tags(character_id: String) -> Array[String]:
+	var tid: String = crew_loadout.get(character_id, {}).get("tool_id", "")
+	if tid == "" or not tool_db.has(tid):
+		return []
+	return tool_db[tid].tags
+
+func get_character_weapon_tags(character_id: String) -> Array[String]:
+	var wid: String = crew_loadout.get(character_id, {}).get("weapon_id", "")
+	if wid == "" or not weapon_db.has(wid):
+		return []
+	return weapon_db[wid].tags
+
+func get_character_speed(character_id: String) -> float:
+	if character_db.has(character_id):
+		return max(float(character_db[character_id].rapidez), 1.0)
+	return 140.0
+
+func init_character_pos(character_id: String, pos: Vector2) -> void:
+	crew_plan_pos[character_id] = pos
+
+func get_character_pos(character_id: String) -> Vector2:
+	return crew_plan_pos.get(character_id, Vector2.ZERO)
+
+func set_character_pos(character_id: String, pos: Vector2) -> void:
+	crew_plan_pos[character_id] = pos
+	emit_signal("character_pos_changed", character_id, pos)
+	emit_signal("world_changed")
+
+func add_plan_action(character_id: String, it_id: String, action_id: String, travel_s: float, action_s: float, from_pos: Vector2, to_pos: Vector2) -> void:
+	var arr: Array = plan_actions.get(character_id, [])
+	var start: float = 0.0
+	if arr.size() > 0:
+		start = float(arr[-1].get("end", 0.0))
+
+	var end: float = start + travel_s + action_s
+	arr.append({
+		"start": start,
+		"end": end,
+		"travel": travel_s,
+		"action": action_s,
+		"interactable_id": it_id,
+		"action_id": action_id,
+		"from": from_pos,
+		"to": to_pos,
+	})
+	plan_actions[character_id] = arr
+	emit_signal("world_changed")
+
+
+
+IconItem.gd:
+
+extends Button
+class_name IconItem
+
+@onready var icon_rect: TextureRect = $VBoxContainer/Icon
+@onready var name_label: Label = $VBoxContainer/Name
+@onready var sub_label: Label = get_node_or_null("VBoxContainer/Sub") as Label
+
+var item_id: String = ""
+
+func set_data(id: String, display_name: String, tex: Texture2D) -> void:
+	item_id = id
+	if not is_node_ready():
+		await ready
+	name_label.text = display_name
+	icon_rect.texture = tex
+
+func set_sub(subtext: String) -> void:
+	if not is_node_ready():
+		await ready
+	if sub_label == null:
+		return
+	sub_label.text = subtext
+
+
+
+MapInteractable.gd:
+
+extends Area2D
+class_name MapInteractable
+
+signal clicked(it: MapInteractable)
+
+@export var id: String = ""
+@export var tipo: String = "DOOR"
+@export var zona: String = "Calle"
+@export var target_zone_unlock: String = ""
+
+@export var highlight_outline: Color = Color(1, 1, 0.4, 1.0)
+@export var highlight_width: float = 3.0
+
+@onready var target: Marker2D = get_node_or_null("Target") as Marker2D
+var _outline: Line2D
+
+func _ready() -> void:
+	input_pickable = true
+	monitoring = true
+	monitorable = true
+
+	_outline = Line2D.new()
+	_outline.visible = false
+	_outline.width = highlight_width
+	_outline.default_color = highlight_outline
+	_outline.closed = true
+	add_child(_outline)
+
+	_rebuild_outline()
+
+func _input_event(_viewport, event, _shape_idx) -> void:
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		emit_signal("clicked", self)
+
+func get_target_global_pos() -> Vector2:
+	if target != null:
+		return target.global_position
+	return global_position
+
+func set_highlight(on: bool) -> void:
+	if _outline != null:
+		_outline.visible = on
+
+func _rebuild_outline() -> void:
+	if _outline == null:
+		return
+	_outline.clear_points()
+
+	var cs := get_node_or_null("CollisionShape2D") as CollisionShape2D
+	if cs != null and cs.shape is RectangleShape2D:
+		var rs := cs.shape as RectangleShape2D
+		var e := rs.size * 0.5
+		var o := cs.position
+		_outline.add_point(o + Vector2(-e.x, -e.y))
+		_outline.add_point(o + Vector2( e.x, -e.y))
+		_outline.add_point(o + Vector2( e.x,  e.y))
+		_outline.add_point(o + Vector2(-e.x,  e.y))
+		return
+
+	var r := 24.0
+	_outline.add_point(Vector2(-r, -r))
+	_outline.add_point(Vector2( r, -r))
+	_outline.add_point(Vector2( r,  r))
+	_outline.add_point(Vector2(-r,  r))
+
+
+
+PlanningController.gd:
+
+extends Node2D
+class_name PlanningController
+
+@export var interactables_root: NodePath = NodePath("MapRoot/Interactables")
+@export var crew_layer: NodePath        = NodePath("MapRoot/CrewLayer")        # Node2D
+@export var spawn_marker: NodePath      = NodePath("MapRoot/SpawnEntrance")    # Marker2D/Node2D
+@export var context_menu: NodePath      = NodePath("UI/ContextMenu")           # PopupPanel
+@export var objetos_overlay: NodePath   = NodePath("MapRoot/Objetos")          # Sprite/CanvasItem (opcional)
+@export var camera_path: NodePath       = NodePath("MapRoot/Camera2D")         # Camera2D
+
+@onready var root_node: Node = get_node_or_null(interactables_root)
+@onready var crew_root: Node2D = get_node_or_null(crew_layer) as Node2D
+@onready var spawn: Node2D = get_node_or_null(spawn_marker) as Node2D
+@onready var menu: ContextMenu = get_node_or_null(context_menu) as ContextMenu
+@onready var overlay: CanvasItem = get_node_or_null(objetos_overlay) as CanvasItem
+@onready var cam: Camera2D = get_node_or_null(camera_path) as Camera2D
+
+var crew_nodes: Dictionary = {} # character_id -> Node (PlanCharacter o Node2D)
+
+func _ready() -> void:
+	# 1) Asegura cámara correcta y apunta al spawn para que veas a los personajes al iniciar
+	_setup_camera_to_spawn()
+
+	# 2) Overlay opcional
+	if overlay != null:
+		overlay.visible = false
+
+	# 3) Spawnea crew (si no existe aún)
+	_spawn_crew()
+
+	# 4) Conectar señales
+	GD.character_pos_changed.connect(_on_character_pos_changed)
+	GD.selection_changed.connect(_refresh)
+	GD.world_changed.connect(_refresh)
+
+	# 5) Conectar clics de interactables
+	_wire_interactables()
+
+	# 6) Selecciona el primero si no hay seleccionado
+	if GD.selected_character_id == "":
+		var ids: Array[String] = _get_sorted_ids(GD.character_db)
+		if ids.size() > 0:
+			GD.set_selected_character(ids[0])
+
+	_refresh()
+
+func _setup_camera_to_spawn() -> void:
+	if cam == null:
+		push_warning("PlanningController: No encontré Camera2D en camera_path. Revisa el NodePath.")
+		return
+
+	# Godot 4: usar make_current() (NO cam.current = true)
+	cam.make_current()
+
+	if spawn != null:
+		# centra cámara en el spawn para ver a los personajes al inicio
+		cam.global_position = spawn.global_position
+	else:
+		push_warning("PlanningController: No encontré SpawnEntrance. Revisa spawn_marker.")
+
+func _wire_interactables() -> void:
+	if root_node == null:
+		push_warning("PlanningController: No encontré Interactables. Revisa interactables_root.")
+		return
+
+	for n in root_node.get_children():
+		if n is MapInteractable:
+			(n as MapInteractable).clicked.connect(_on_interactable_clicked)
+
+func _spawn_crew() -> void:
+	if crew_root == null:
+		push_warning("PlanningController: No encontré CrewLayer (debe ser Node2D).")
+		return
+	if spawn == null:
+		push_warning("PlanningController: No encontré SpawnEntrance (Marker2D/Node2D).")
+		return
+
+	# Evita duplicar si ya spawneaste antes
+	if crew_nodes.size() > 0:
+		return
+
+	var ids: Array[String] = _get_sorted_ids(GD.character_db)
+	var i := 0
+
+	for cid in ids:
+		var cdata: CharacterData = GD.character_db[cid]
+		if cdata == null or cdata.escena_plan == null:
+			push_warning("CharacterData '%s' no tiene escena_plan." % cid)
+			continue
+
+		var inst := cdata.escena_plan.instantiate()
+		crew_root.add_child(inst)
+
+		var p := spawn.global_position + Vector2(0.0, float(i) * 32.0)
+
+		if inst is Node2D:
+			var n2 := inst as Node2D
+			n2.global_position = p
+			n2.visible = true
+			n2.z_index = 160
+
+		if inst is PlanCharacter:
+			(inst as PlanCharacter).set_speed(cdata.rapidez)
+
+		crew_nodes[cid] = inst
+		GD.init_character_pos(cid, p)
+
+		i += 1
+
+	GD.emit_signal("world_changed")
+
+func _refresh() -> void:
+	var cid := GD.selected_character_id
+
+	if overlay != null:
+		overlay.visible = (cid != "")
+
+	if root_node == null:
+		return
+
+	for n in root_node.get_children():
+		if n is MapInteractable:
+			var it := n as MapInteractable
+			var ok := false
+
+			if cid != "" and GD.is_zone_unlocked(it.zona):
+				var acts := ActionResolver.get_actions(cid, it)
+				ok = acts.size() > 1
+
+			it.set_highlight(ok)
+
+func _on_interactable_clicked(it: MapInteractable) -> void:
+	if GD.selected_character_id == "":
+		return
+	if menu == null:
+		push_warning("PlanningController: No encontré ContextMenu. Revisa context_menu path.")
+		return
+	if not GD.is_zone_unlocked(it.zona):
+		return
+
+	menu.show_for(GD.selected_character_id, it)
+
+func _on_character_pos_changed(character_id: String, pos: Vector2) -> void:
+	var inst = crew_nodes.get(character_id, null)
+	if inst == null:
+		return
+
+	if inst is PlanCharacter:
+		(inst as PlanCharacter).move_to(pos)
+	elif inst is Node2D:
+		(inst as Node2D).global_position = pos
+
+func _get_sorted_ids(db: Dictionary) -> Array[String]:
+	var out: Array[String] = []
+	for k in db.keys():
+		out.append(String(k))
+	out.sort()
+	return out
+
+
+
+SidePanelController.gd:
+
+extends Control
+class_name SidePanelController
+
+@onready var tabs: TabContainer = $Content/TabContainer
+
+@onready var btn_personajes: Button = $Buttons/BtnPersonaje
+@onready var btn_herramientas: Button = $Buttons/BtnHerramienta
+@onready var btn_armas: Button = $Buttons/BtnArma
+
+func _ready() -> void:
+	# Oculta pestañas
+	if tabs.has_method("set_tabs_visible"):
+		tabs.set_tabs_visible(false)
+	elif "tabs_visible" in tabs:
+		tabs.tabs_visible = false
+
+	# Botones cambian panel
+	btn_personajes.pressed.connect(func(): tabs.current_tab = 0)
+	btn_herramientas.pressed.connect(func(): tabs.current_tab = 1)
+	btn_armas.pressed.connect(func(): tabs.current_tab = 2)
+
+	# Muestra personajes por defecto
+	tabs.current_tab = 0
+
+	# Conecta señales de Tools/Weapons -> abrir personajes
+	_wire_assign_signal(1) # ToolsPanel
+	_wire_assign_signal(2) # WeaponsPanel
+
+func _wire_assign_signal(tab_index: int) -> void:
+	var panel: Control = tabs.get_tab_control(tab_index)
+	if panel != null and panel.has_signal("request_assign_to_character"):
+		panel.connect("request_assign_to_character", Callable(self, "_open_characters"))
+
+func _open_characters() -> void:
+	tabs.current_tab = 0
+
+
+
+TimelineView.gd:
+
+extends Control
+class_name TimelineView
+
+@export var panel_height: float = 180.0
+@export var seconds_to_px: float = 90.0
+
+var _expanded: Dictionary = {}
+var _scroll: ScrollContainer
+var _vbox: VBoxContainer
+
+func _ready() -> void:
+	set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+	offset_left = 0
+	offset_right = 0
+	offset_bottom = 0
+	offset_top = -panel_height
+	z_index = 1000
+
+	_build_ui()
+	refresh()
+	GD.world_changed.connect(refresh)
+
+func _build_ui() -> void:
+	_scroll = ScrollContainer.new()
+	_scroll.anchor_left = 0
+	_scroll.anchor_top = 0
+	_scroll.anchor_right = 1
+	_scroll.anchor_bottom = 1
+	add_child(_scroll)
+
+	_vbox = VBoxContainer.new()
+	_vbox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_scroll.add_child(_vbox)
+
+func refresh() -> void:
+	if _vbox == null:
+		return
+
+	for c in _vbox.get_children():
+		c.queue_free()
+
+	var ids: Array = GD.character_db.keys()
+	ids.sort()
+
+	var total_end: float = 0.0
+	for cid_any in ids:
+		var cid := String(cid_any)
+		var arr: Array = GD.plan_actions.get(cid, [])
+		if arr.size() > 0:
+			total_end = maxf(total_end, float(arr[-1].get("end", 0.0)))
+
+	for cid_any in ids:
+		var cid := String(cid_any)
+		var cdata: CharacterData = GD.character_db[cid]
+		_build_character_row(cid, cdata.nombre, total_end)
+
+func _build_character_row(cid: String, display_name: String, total_end: float) -> void:
+	if not _expanded.has(cid):
+		_expanded[cid] = true
+
+	var row := VBoxContainer.new()
+	row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_theme_constant_override("separation", 2)
+
+	var header := HBoxContainer.new()
+	header.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(header)
+
+	var toggle_btn := Button.new()
+	toggle_btn.custom_minimum_size = Vector2(26, 0)
+	var is_open: bool = bool(_expanded[cid])
+	toggle_btn.text = "▾" if is_open else "▸"
+	toggle_btn.pressed.connect(func():
+		_expanded[cid] = not bool(_expanded[cid])
+		refresh()
+	)
+	header.add_child(toggle_btn)
+
+	var label := Label.new()
+	label.text = display_name
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	header.add_child(label)
+
+	if is_open:
+		var timeline := Control.new()
+		timeline.custom_minimum_size = Vector2(0, 26)
+		timeline.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(timeline)
+
+		var bg := ColorRect.new()
+		bg.color = Color(0, 0, 0, 0.25)
+		bg.anchor_left = 0
+		bg.anchor_top = 0
+		bg.anchor_right = 1
+		bg.anchor_bottom = 1
+		timeline.add_child(bg)
+
+		var rail := Control.new()
+		rail.anchor_left = 0
+		rail.anchor_top = 0
+		rail.anchor_right = 1
+		rail.anchor_bottom = 1
+		timeline.add_child(rail)
+
+		var arr2: Array = GD.plan_actions.get(cid, [])
+		for a in arr2:
+			var s: float = float(a.get("start", 0.0))
+			var e: float = float(a.get("end", 0.0))
+			var w: float = maxf((e - s) * seconds_to_px, 3.0)
+			var x: float = s * seconds_to_px
+
+			var bar := ColorRect.new()
+			bar.position = Vector2(x, 4)
+			bar.size = Vector2(w, 18)
+			bar.color = Color(0.2, 0.9, 1.0, 0.75)
+			bar.tooltip_text = "%s (%.1fs)" % [String(a.get("action_id","")), (e - s)]
+			rail.add_child(bar)
+
+		if total_end > 0.0:
+			var total_px: float = total_end * seconds_to_px
+			rail.custom_minimum_size = Vector2(total_px + 40.0, 0)
+
+	_vbox.add_child(row)
+
+
+
+ToolsPanel.gd:
+
+extends Control
+class_name ToolsPanel
+
+signal request_assign_to_character
+
+@export var item_scene: PackedScene
+@onready var list: VBoxContainer = $ScrollContainer/List
+
+func _ready() -> void:
+	refresh()
+	GD.world_changed.connect(refresh)
+
+func refresh() -> void:
+	for c in list.get_children():
+		c.queue_free()
+
+	var ids := GD.tool_db.keys()
+	ids.sort()
+
+	for tid in ids:
+		var tdata: ToolData = GD.tool_db[tid]
+		var item: IconItem = item_scene.instantiate()
+		item.set_data(tdata.id, tdata.nombre, tdata.icono_plan)
+		item.pressed.connect(func(): _on_tool_pressed(tdata.id))
+		list.add_child(item)
+
+func _on_tool_pressed(tool_id: String) -> void:
+	GD.pending_equip = {"type":"TOOL", "id": tool_id}
+	emit_signal("request_assign_to_character")
+
+
+
+
+WeaponsPanel.gd:
+
+extends Control
+class_name WeaponsPanel
+
+signal request_assign_to_character
+
+@export var item_scene: PackedScene
+@onready var list: VBoxContainer = $ScrollContainer/List
+
+func _ready() -> void:
+	refresh()
+	GD.world_changed.connect(refresh)
+
+func refresh() -> void:
+	for c in list.get_children():
+		c.queue_free()
+
+	var ids := GD.weapon_db.keys()
+	ids.sort()
+
+	for wid in ids:
+		var wdata: WeaponData = GD.weapon_db[wid]
+		var item: IconItem = item_scene.instantiate()
+		item.set_data(wdata.id, wdata.nombre, wdata.icono_plan)
+		item.pressed.connect(func(): _on_weapon_pressed(wdata.id))
+		list.add_child(item)
+
+func _on_weapon_pressed(weapon_id: String) -> void:
+	GD.pending_equip = {"type":"WEAPON", "id": weapon_id}
+	emit_signal("request_assign_to_character")
+
+
+
+CharacterData.gd:
+
+extends Resource
+class_name CharacterData
+
+@export var id: String
+@export var nombre: String
+
+@export var vida_max: int = 5
+@export var fuerza: int = 1
+@export var rapidez: float = 140.0
+@export var habilidad: int = 0
+
+@export var icono_plan: Texture2D
+@export var escena_plan: PackedScene
+@export var sprite_atraco: PackedScene
+
+@export var tags: Array[String] = []
+
+
+PlanCharacter.gd:
+
+extends Node2D
+class_name PlanCharacter
+
+@export var speed_px: float = 140.0
+var target_pos: Vector2
+var has_target := false
+
+func set_speed(v: float) -> void:
+	speed_px = max(v, 1.0)
+
+func move_to(p: Vector2) -> void:
+	target_pos = p
+	has_target = true
+
+func _process(delta: float) -> void:
+	if not has_target:
+		return
+
+	position = position.move_toward(target_pos, speed_px * delta)
+
+	if position.distance_to(target_pos) <= 1.0:
+		position = target_pos
+		has_target = false
+
+
+
+Personaje3.tres:
+
+[gd_resource type="Resource" script_class="CharacterData" load_steps=5 format=3 uid="uid://df54154g88bli"]
+
+[ext_resource type="Script" uid="uid://cqs0nyddg735v" path="res://Scripts/Data/Characters/CharacterData.gd" id="1_2idea"]
+[ext_resource type="PackedScene" uid="uid://c21mltw8tqg5h" path="res://Scripts/Data/Characters/Personaje3/PlanPersonaje3.tscn" id="1_o0w3w"]
+[ext_resource type="Texture2D" uid="uid://dest8m0rlp1oi" path="res://Asses/Imagenes/Personajes/Icono3.png" id="1_u1d3a"]
+[ext_resource type="PackedScene" uid="uid://c4fuofd1m62v" path="res://Scripts/Data/Characters/Personaje3/SpritePersonaje3.tscn" id="3_1to18"]
+
+[resource]
+script = ExtResource("1_2idea")
+id = "personaje3"
+nombre = "Personaje3"
+icono_plan = ExtResource("1_u1d3a")
+escena_plan = ExtResource("1_o0w3w")
+sprite_atraco = ExtResource("3_1to18")
+metadata/_custom_type_script = "uid://cqs0nyddg735v"
+
+
+
+PlanPersonaje3.tscn:
+
+[gd_scene load_steps=12 format=3 uid="uid://c21mltw8tqg5h"]
+
+[ext_resource type="Script" uid="uid://cw8frxm5sd7sf" path="res://Scripts/Data/Characters/PlanCharacter.gd" id="1_apdao"]
+[ext_resource type="Texture2D" uid="uid://bxeam8o25lrcg" path="res://Asses/Imagenes/Personajes/SpritesPersonaje3.png" id="1_spl1v"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_apdao"]
+atlas = ExtResource("1_spl1v")
+region = Rect2(30, 0, 504, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_powa5"]
+atlas = ExtResource("1_spl1v")
+region = Rect2(534, 0, 504, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xxy5h"]
+atlas = ExtResource("1_spl1v")
+region = Rect2(1038, 0, 504, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jeyhe"]
+atlas = ExtResource("1_spl1v")
+region = Rect2(1542, 0, 504, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jwavy"]
+atlas = ExtResource("1_spl1v")
+region = Rect2(30, 1024, 504, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sir6c"]
+atlas = ExtResource("1_spl1v")
+region = Rect2(534, 1024, 504, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s7t8x"]
+atlas = ExtResource("1_spl1v")
+region = Rect2(1038, 1024, 504, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ppr4"]
+atlas = ExtResource("1_spl1v")
+region = Rect2(1542, 1024, 504, 1024)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1s2fr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_apdao")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_powa5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xxy5h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jeyhe")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jwavy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sir6c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s7t8x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ppr4")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[node name="PlanPersonaje3" type="Node2D"]
+script = ExtResource("1_apdao")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(595, 427)
+scale = Vector2(0.15, 0.15)
+sprite_frames = SubResource("SpriteFrames_1s2fr")
+animation = &"idle"
+frame = 1
+frame_progress = 0.6914394
+
+
+SpritePersonaje3.tscn:
+
+[gd_scene load_steps=2 format=3 uid="uid://c4fuofd1m62v"]
+
+[ext_resource type="Texture2D" uid="uid://cwodos7rjffr6" path="res://Asses/Imagenes/Personajes/Personaje3.png" id="1_23gc1"]
+
+[node name="SpritePersonaje3" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("1_23gc1")
+
+
+Personaje2.tres:
+
+[gd_resource type="Resource" script_class="CharacterData" load_steps=5 format=3 uid="uid://bf1yrnh7ceh47"]
+
+[ext_resource type="Script" uid="uid://cqs0nyddg735v" path="res://Scripts/Data/Characters/CharacterData.gd" id="1_0q1nl"]
+[ext_resource type="PackedScene" uid="uid://ivb6pbao7vap" path="res://Scripts/Data/Characters/Personaje2/PlanPersonaje2.tscn" id="1_06qeq"]
+[ext_resource type="Texture2D" uid="uid://dc00x2oudu6nj" path="res://Asses/Imagenes/Personajes/Icono2.png" id="1_8jmkv"]
+[ext_resource type="PackedScene" uid="uid://fmkudlhpve6m" path="res://Scripts/Data/Characters/Personaje2/SpritePersonaje2.tscn" id="3_dptek"]
+
+[resource]
+script = ExtResource("1_0q1nl")
+id = "personaje2"
+nombre = "Personaje2"
+icono_plan = ExtResource("1_8jmkv")
+escena_plan = ExtResource("1_06qeq")
+sprite_atraco = ExtResource("3_dptek")
+metadata/_custom_type_script = "uid://cqs0nyddg735v"
+
+
+
+PlanPersonaje2.tscn:
+
+[gd_scene load_steps=12 format=3 uid="uid://ivb6pbao7vap"]
+
+[ext_resource type="Texture2D" uid="uid://dxxlksf1m4cyn" path="res://Asses/Imagenes/Personajes/SpritesPersonaje2.png" id="1_18ira"]
+[ext_resource type="Script" uid="uid://cw8frxm5sd7sf" path="res://Scripts/Data/Characters/PlanCharacter.gd" id="1_51nvw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_51nvw"]
+atlas = ExtResource("1_18ira")
+region = Rect2(30, 0, 504, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x7bap"]
+atlas = ExtResource("1_18ira")
+region = Rect2(534, 0, 504, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6w4vq"]
+atlas = ExtResource("1_18ira")
+region = Rect2(1038, 0, 504, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3n6ar"]
+atlas = ExtResource("1_18ira")
+region = Rect2(1542, 0, 504, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3hmkq"]
+atlas = ExtResource("1_18ira")
+region = Rect2(30, 1024, 504, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6jume"]
+atlas = ExtResource("1_18ira")
+region = Rect2(534, 1024, 504, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mpyvu"]
+atlas = ExtResource("1_18ira")
+region = Rect2(1038, 1024, 504, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nndgh"]
+atlas = ExtResource("1_18ira")
+region = Rect2(1542, 1024, 504, 1024)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_60y37"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_51nvw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x7bap")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6w4vq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3n6ar")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3hmkq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6jume")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mpyvu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nndgh")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[node name="PlanPersonaje2" type="Node2D"]
+script = ExtResource("1_51nvw")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(617, 334)
+scale = Vector2(0.15, 0.15)
+sprite_frames = SubResource("SpriteFrames_60y37")
+animation = &"walk"
+frame_progress = 0.2269977
+
+
+SpritePersonaje2.tscn:
+
+[gd_scene load_steps=2 format=3 uid="uid://fmkudlhpve6m"]
+
+[ext_resource type="Texture2D" uid="uid://d1lextfjc5fpy" path="res://Asses/Imagenes/Personajes/Personaje2.png" id="1_nq30x"]
+
+[node name="SpritePersonaje2" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("1_nq30x")
+
+
+Personaje1.tres
+
+[gd_resource type="Resource" script_class="CharacterData" load_steps=5 format=3 uid="uid://b51m2nb3dajbb"]
+
+[ext_resource type="PackedScene" uid="uid://7yrvca7xuu8n" path="res://Scripts/Data/Characters/Personaje1/PlanPersonaje1.tscn" id="1_1fyvl"]
+[ext_resource type="Texture2D" uid="uid://pk40gbryayfu" path="res://Asses/Imagenes/Personajes/Icono1.png" id="1_tjaln"]
+[ext_resource type="Script" uid="uid://cqs0nyddg735v" path="res://Scripts/Data/Characters/CharacterData.gd" id="2_wyt1i"]
+[ext_resource type="PackedScene" uid="uid://dbek1st38vdim" path="res://Scripts/Data/Characters/Personaje1/SpritePersonaje1.tscn" id="3_wyt1i"]
+
+[resource]
+script = ExtResource("2_wyt1i")
+id = "personaje1"
+nombre = "Personaje1"
+icono_plan = ExtResource("1_tjaln")
+escena_plan = ExtResource("1_1fyvl")
+sprite_atraco = ExtResource("3_wyt1i")
+metadata/_custom_type_script = "uid://cqs0nyddg735v"
+
+
+PlanPersonaje1.tscn
+
+[gd_scene load_steps=12 format=3 uid="uid://7yrvca7xuu8n"]
+
+[ext_resource type="Script" uid="uid://cw8frxm5sd7sf" path="res://Scripts/Data/Characters/PlanCharacter.gd" id="1_b6xbc"]
+[ext_resource type="Texture2D" uid="uid://beh5frkuixruu" path="res://Asses/Imagenes/Personajes/SpritesPersonaje1.png" id="2_b6xbc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b6xbc"]
+atlas = ExtResource("2_b6xbc")
+region = Rect2(0, 0, 512, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k26a5"]
+atlas = ExtResource("2_b6xbc")
+region = Rect2(512, 0, 512, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_givdo"]
+atlas = ExtResource("2_b6xbc")
+region = Rect2(1024, 0, 512, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nn85g"]
+atlas = ExtResource("2_b6xbc")
+region = Rect2(1536, 0, 512, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_puvps"]
+atlas = ExtResource("2_b6xbc")
+region = Rect2(0, 1024, 512, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5cv5w"]
+atlas = ExtResource("2_b6xbc")
+region = Rect2(512, 1024, 512, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0fmpa"]
+atlas = ExtResource("2_b6xbc")
+region = Rect2(1024, 1024, 512, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l7sqn"]
+atlas = ExtResource("2_b6xbc")
+region = Rect2(1536, 1024, 512, 1024)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xs3ri"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b6xbc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k26a5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_givdo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nn85g")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_puvps")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5cv5w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0fmpa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l7sqn")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 4.0
+}]
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_b6xbc")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(564, 271)
+scale = Vector2(0.15, 0.15)
+sprite_frames = SubResource("SpriteFrames_xs3ri")
+animation = &"walk"
+
+
+
+SpritePersonaje1.tscn
+
+[gd_scene load_steps=2 format=3 uid="uid://dbek1st38vdim"]
+
+[ext_resource type="Texture2D" uid="uid://degcsc5veh27x" path="res://Asses/Imagenes/Personajes/Personaje1.png" id="1_u5cyy"]
+
+[node name="SpritePersonaje1" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("1_u5cyy")
+
+SpriteHerramienta1.tscn:
+
+[gd_scene load_steps=2 format=3 uid="uid://c035ydgi2l0h6"]
+
+[ext_resource type="Texture2D" uid="uid://conrxfhe3ycm7" path="res://Asses/Imagenes/Herramientas/Caja.png" id="1_7o4ax"]
+
+[node name="SpriteHerramienta1" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_7o4ax")
+
+
+SpriteHerramienta2.tscn:
+
+[gd_scene load_steps=2 format=3 uid="uid://cdeje65684jlh"]
+
+[ext_resource type="Texture2D" uid="uid://danoansow7dmo" path="res://Asses/Imagenes/Herramientas/Pc.png" id="1_meh3o"]
+
+[node name="SpriteHerramienta" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_meh3o")
+
+
+Tool1.tres:
+
+[gd_resource type="Resource" script_class="ToolData" load_steps=4 format=3 uid="uid://d2vb3n4lj4xu8"]
+
+[ext_resource type="PackedScene" uid="uid://c035ydgi2l0h6" path="res://Scripts/Data/Tools/SpriteHerramienta1.tscn" id="1_5emrm"]
+[ext_resource type="Script" uid="uid://cchj1o83gyw50" path="res://Scripts/Data/Tools/ToolData.gd" id="1_lg1l1"]
+[ext_resource type="Texture2D" uid="uid://conrxfhe3ycm7" path="res://Asses/Imagenes/Herramientas/Caja.png" id="2_qws53"]
+
+[resource]
+script = ExtResource("1_lg1l1")
+id = "tool_drill"
+nombre = "Taladro"
+afecta_tipos = Array[String](["VAULT", "DOOR"])
+icono_plan = ExtResource("2_qws53")
+escena_atraco = ExtResource("1_5emrm")
+tags = Array[String](["drill"])
+metadata/_custom_type_script = "uid://cchj1o83gyw50"
+
+
+Tool2.tres:
+
+[gd_resource type="Resource" script_class="ToolData" load_steps=4 format=3 uid="uid://rufbivqeuxdl"]
+
+[ext_resource type="Script" uid="uid://cchj1o83gyw50" path="res://Scripts/Data/Tools/ToolData.gd" id="1_drpuc"]
+[ext_resource type="PackedScene" uid="uid://cdeje65684jlh" path="res://Scripts/Data/Tools/SpriteHerramienta2.tscn" id="1_nr4ni"]
+[ext_resource type="Texture2D" uid="uid://danoansow7dmo" path="res://Asses/Imagenes/Herramientas/Pc.png" id="2_052ue"]
+
+[resource]
+script = ExtResource("1_drpuc")
+id = "tool_jammer"
+nombre = "PC"
+afecta_tipos = Array[String](["CAMERA"])
+icono_plan = ExtResource("2_052ue")
+escena_atraco = ExtResource("1_nr4ni")
+metadata/_custom_type_script = "uid://cchj1o83gyw50"
+
+ToolData.gd:
+
+extends Resource
+class_name ToolData
+
+@export var id: String
+@export var nombre: String
+
+@export var afecta_tipos: Array[String] = []  # ["CAMERA","VAULT","DOOR"]
+@export var tiempo_base: float = 5.0
+@export var objetivos_simultaneos: int = 1
+
+@export var icono_plan: Texture2D
+@export var escena_atraco: PackedScene
+
+@export var tags: Array[String] = [] # ej: ["jammer","drill","card"]
+
+
+Arma1.tres:
+
+[gd_resource type="Resource" script_class="WeaponData" load_steps=4 format=3 uid="uid://cw81ryjfi1vty"]
+
+[ext_resource type="PackedScene" uid="uid://doc4w48u1drb4" path="res://Scripts/Data/Weapons/SpriteArma1.tscn" id="1_c63ui"]
+[ext_resource type="Script" uid="uid://b03evn7xjjeix" path="res://Scripts/Data/Weapons/WeaponData.gd" id="1_wcmdb"]
+[ext_resource type="Texture2D" uid="uid://dxd8811fldy38" path="res://Asses/Imagenes/Armas/Pistola.png" id="2_ghx4w"]
+
+[resource]
+script = ExtResource("1_wcmdb")
+id = "wp_pistol"
+nombre = "Pistola"
+icono_plan = ExtResource("2_ghx4w")
+escena_atraco = ExtResource("1_c63ui")
+tags = Array[String](["pistol"])
+metadata/_custom_type_script = "uid://b03evn7xjjeix"
+
+
+Arma2.tres:
+[gd_resource type="Resource" script_class="WeaponData" load_steps=4 format=3 uid="uid://ds30alqm2cjos"]
+
+[ext_resource type="PackedScene" uid="uid://biqe1lktj11u8" path="res://Scripts/Data/Weapons/SpriteArma2.tscn" id="1_27hae"]
+[ext_resource type="Script" uid="uid://b03evn7xjjeix" path="res://Scripts/Data/Weapons/WeaponData.gd" id="1_d6tbk"]
+[ext_resource type="Texture2D" uid="uid://crybwmhutgx5a" path="res://Asses/Imagenes/Armas/Escopeta.png" id="2_dep6y"]
+
+[resource]
+script = ExtResource("1_d6tbk")
+id = "wp_escopeta"
+nombre = "Escopeta"
+disparos_por_rafaga = 3
+intimidacion = 2.0
+ruido = 3.0
+icono_plan = ExtResource("2_dep6y")
+escena_atraco = ExtResource("1_27hae")
+tags = Array[String](["escopeta"])
+metadata/_custom_type_script = "uid://b03evn7xjjeix"
+
+SpriteArma1.tscn:
+
+[gd_scene load_steps=2 format=3 uid="uid://doc4w48u1drb4"]
+
+[ext_resource type="Texture2D" uid="uid://dxd8811fldy38" path="res://Asses/Imagenes/Armas/Pistola.png" id="1_oj551"]
+
+[node name="SpriteArma1" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("1_oj551")
+
+
+SpriteArma2.tscn:
+
+[gd_scene load_steps=2 format=3 uid="uid://biqe1lktj11u8"]
+
+[ext_resource type="Texture2D" uid="uid://crybwmhutgx5a" path="res://Asses/Imagenes/Armas/Escopeta.png" id="1_2cwb3"]
+
+[node name="SpriteArma2" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_2cwb3")
+
+WeaponData.gd:
+
+extends Resource
+class_name WeaponData
+
+@export var id: String
+@export var nombre: String
+
+@export var danio: int = 1
+@export var tiempo_entre_disparos: float = 0.25
+@export var disparos_por_rafaga: int = 1
+
+@export var intimidacion: float = 1.0
+@export var ruido: float = 1.0
+
+@export var icono_plan: Texture2D
+@export var escena_atraco: PackedScene
+
+@export var tags: Array[String] = [] # ej: ["pistol","shotgun"]
+

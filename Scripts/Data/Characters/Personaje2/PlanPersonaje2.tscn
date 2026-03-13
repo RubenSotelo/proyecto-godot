@@ -1,0 +1,96 @@
+[gd_scene load_steps=13 format=3 uid="uid://ivb6pbao7vap"]
+
+[ext_resource type="Texture2D" uid="uid://dxxlksf1m4cyn" path="res://Asses/Imagenes/Personajes/SpritesPersonaje2.png" id="1_18ira"]
+[ext_resource type="Script" uid="uid://cw8frxm5sd7sf" path="res://Scripts/Data/Characters/PlanCharacter.gd" id="1_51nvw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_51nvw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_51nvw"]
+atlas = ExtResource("1_18ira")
+region = Rect2(30, 0, 504, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x7bap"]
+atlas = ExtResource("1_18ira")
+region = Rect2(534, 0, 504, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6w4vq"]
+atlas = ExtResource("1_18ira")
+region = Rect2(1038, 0, 504, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3n6ar"]
+atlas = ExtResource("1_18ira")
+region = Rect2(1542, 0, 504, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3hmkq"]
+atlas = ExtResource("1_18ira")
+region = Rect2(30, 1024, 504, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6jume"]
+atlas = ExtResource("1_18ira")
+region = Rect2(534, 1024, 504, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mpyvu"]
+atlas = ExtResource("1_18ira")
+region = Rect2(1038, 1024, 504, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nndgh"]
+atlas = ExtResource("1_18ira")
+region = Rect2(1542, 1024, 504, 1024)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_60y37"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_51nvw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x7bap")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6w4vq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3n6ar")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3hmkq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6jume")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mpyvu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nndgh")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[node name="PlanCharacter" type="CharacterBody2D"]
+script = ExtResource("1_51nvw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_51nvw")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -41)
+scale = Vector2(0.08, 0.08)
+sprite_frames = SubResource("SpriteFrames_60y37")
+animation = &"walk"
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
+
+[node name="RoutePreview" type="Line2D" parent="."]
+visible = false
+width = 2.0
+default_color = Color(0.48452926, 1, 1, 0.75000006)
+
+[node name="Feet" type="Marker2D" parent="."]

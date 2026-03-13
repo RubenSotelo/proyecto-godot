@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ToolData" load_steps=4 format=3 uid="uid://rufbivqeuxdl"]
+
+[ext_resource type="Script" uid="uid://cchj1o83gyw50" path="res://Scripts/Data/Tools/ToolData.gd" id="1_drpuc"]
+[ext_resource type="PackedScene" uid="uid://cdeje65684jlh" path="res://Scripts/Data/Tools/SpriteHerramienta2.tscn" id="1_nr4ni"]
+[ext_resource type="Texture2D" uid="uid://danoansow7dmo" path="res://Asses/Imagenes/Herramientas/Pc.png" id="2_052ue"]
+
+[resource]
+script = ExtResource("1_drpuc")
+id = "tool_jammer"
+nombre = "PC"
+afecta_tipos = Array[String](["CAMERA"])
+icono_plan = ExtResource("2_052ue")
+escena_atraco = ExtResource("1_nr4ni")
+metadata/_custom_type_script = "uid://cchj1o83gyw50"

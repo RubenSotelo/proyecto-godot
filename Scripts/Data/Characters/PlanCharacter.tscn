@@ -1,0 +1,27 @@
+[gd_scene load_steps=2 format=3 uid="uid://dobcxqovoraww"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_q515r"]
+animations = [{
+"frames": [],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[node name="PlanCharacter" type="Node2D"]
+
+[node name="Feet" type="Marker2D" parent="."]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_q515r")
+animation = &"walk"
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
+path_desired_distance = 4.0
+target_desired_distance = 4.0
+debug_enabled = true

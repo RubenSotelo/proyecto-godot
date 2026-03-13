@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=4 format=3 uid="uid://ds30alqm2cjos"]
+
+[ext_resource type="PackedScene" uid="uid://biqe1lktj11u8" path="res://Scripts/Data/Weapons/SpriteArma2.tscn" id="1_27hae"]
+[ext_resource type="Script" uid="uid://b03evn7xjjeix" path="res://Scripts/Data/Weapons/WeaponData.gd" id="1_d6tbk"]
+[ext_resource type="Texture2D" uid="uid://crybwmhutgx5a" path="res://Asses/Imagenes/Armas/Escopeta.png" id="2_dep6y"]
+
+[resource]
+script = ExtResource("1_d6tbk")
+id = "wp_escopeta"
+nombre = "Escopeta"
+disparos_por_rafaga = 3
+intimidacion = 2.0
+ruido = 3.0
+icono_plan = ExtResource("2_dep6y")
+escena_atraco = ExtResource("1_27hae")
+tags = Array[String](["escopeta"])
+metadata/_custom_type_script = "uid://b03evn7xjjeix"

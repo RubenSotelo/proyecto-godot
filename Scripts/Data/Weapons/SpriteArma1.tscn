@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://doc4w48u1drb4"]
+
+[ext_resource type="Texture2D" uid="uid://dxd8811fldy38" path="res://Asses/Imagenes/Armas/Pistola.png" id="1_oj551"]
+
+[node name="SpriteArma1" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("1_oj551")

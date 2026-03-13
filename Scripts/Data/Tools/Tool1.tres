@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ToolData" load_steps=4 format=3 uid="uid://d2vb3n4lj4xu8"]
+
+[ext_resource type="PackedScene" uid="uid://c035ydgi2l0h6" path="res://Scripts/Data/Tools/SpriteHerramienta1.tscn" id="1_5emrm"]
+[ext_resource type="Script" uid="uid://cchj1o83gyw50" path="res://Scripts/Data/Tools/ToolData.gd" id="1_lg1l1"]
+[ext_resource type="Texture2D" uid="uid://conrxfhe3ycm7" path="res://Asses/Imagenes/Herramientas/Caja.png" id="2_qws53"]
+
+[resource]
+script = ExtResource("1_lg1l1")
+id = "tool_drill"
+nombre = "Taladro"
+afecta_tipos = Array[String](["VAULT", "DOOR"])
+icono_plan = ExtResource("2_qws53")
+escena_atraco = ExtResource("1_5emrm")
+tags = Array[String](["drill"])
+metadata/_custom_type_script = "uid://cchj1o83gyw50"

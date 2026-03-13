@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://cdeje65684jlh"]
+
+[ext_resource type="Texture2D" uid="uid://danoansow7dmo" path="res://Asses/Imagenes/Herramientas/Pc.png" id="1_meh3o"]
+
+[node name="SpriteHerramienta" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_meh3o")

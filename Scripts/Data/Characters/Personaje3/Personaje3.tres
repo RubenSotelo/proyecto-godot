@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CharacterData" load_steps=5 format=3 uid="uid://df54154g88bli"]
+
+[ext_resource type="Script" uid="uid://cqs0nyddg735v" path="res://Scripts/Data/Characters/CharacterData.gd" id="1_2idea"]
+[ext_resource type="PackedScene" uid="uid://c21mltw8tqg5h" path="res://Scripts/Data/Characters/Personaje3/PlanPersonaje3.tscn" id="1_o0w3w"]
+[ext_resource type="Texture2D" uid="uid://dest8m0rlp1oi" path="res://Asses/Imagenes/Personajes/Icono3.png" id="1_u1d3a"]
+[ext_resource type="PackedScene" uid="uid://c4fuofd1m62v" path="res://Scripts/Data/Characters/Personaje3/SpritePersonaje3.tscn" id="3_1to18"]
+
+[resource]
+script = ExtResource("1_2idea")
+id = "personaje3"
+nombre = "Personaje3"
+icono_plan = ExtResource("1_u1d3a")
+escena_plan = ExtResource("1_o0w3w")
+sprite_atraco = ExtResource("3_1to18")
+metadata/_custom_type_script = "uid://cqs0nyddg735v"

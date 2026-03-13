@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=4 format=3 uid="uid://cw81ryjfi1vty"]
+
+[ext_resource type="PackedScene" uid="uid://doc4w48u1drb4" path="res://Scripts/Data/Weapons/SpriteArma1.tscn" id="1_c63ui"]
+[ext_resource type="Script" uid="uid://b03evn7xjjeix" path="res://Scripts/Data/Weapons/WeaponData.gd" id="1_wcmdb"]
+[ext_resource type="Texture2D" uid="uid://dxd8811fldy38" path="res://Asses/Imagenes/Armas/Pistola.png" id="2_ghx4w"]
+
+[resource]
+script = ExtResource("1_wcmdb")
+id = "wp_pistol"
+nombre = "Pistola"
+icono_plan = ExtResource("2_ghx4w")
+escena_atraco = ExtResource("1_c63ui")
+tags = Array[String](["pistol"])
+metadata/_custom_type_script = "uid://b03evn7xjjeix"
